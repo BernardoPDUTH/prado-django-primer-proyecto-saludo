@@ -1,6 +1,7 @@
 from django.shortcuts import render
+from .models import Saludo
 
-# Create your views here.
-from django.http import HttpResponse
 def saludo(request):
-    return HttpResponse("Hola desde Django, listo para PythonAnywhere!")
+    saludos = Saludo.objects.all()
+    return render(request, 'mensaje/saludo.html', {'saludos': saludos})
+
